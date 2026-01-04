@@ -19,3 +19,5 @@ Allow: /
 
 User-agent: Yeti
 Allow: /
+
+#DaumWebMasterTool:875cbc30a1b8ff25351c97c5463b6193d0f6da8fa8733755baead3f927382783:1hrba1lpzexyTL25MI8THg==
