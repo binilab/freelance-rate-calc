@@ -12,30 +12,8 @@ export default defineConfig({
       changefreq: 'monthly',
       priority: 1.0,
       lastmod: new Date().toISOString(),
-      robots: [
-        {
-          userAgent: '*',
-          allow: '/',
-        },
-        {
-          userAgent: 'Googlebot',
-          allow: '/',
-        },
-        {
-          userAgent: 'Bingbot',
-          allow: '/',
-        },
-        {
-          userAgent: 'Yeti',
-          allow: '/',
-        },
-      ],
-      robotsTxtOptions: {
-        additionalSitemaps: [],
-        additionalLines: [
-          '#DaumWebMasterTool:875cbc30a1b8ff25351c97c5463b6193d0f6da8fa8733755baead3f927382783:NVBkTlJ/0DUwqT8tgbN5sQ=='
-        ]
-      }
+      exclude: ['/naver4a222ff3edd2e6e682b07fa72d815d2e'],
+      generateRobotsTxt: false,
     }),
   ],
 })
