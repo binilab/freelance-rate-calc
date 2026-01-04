@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRateStore } from '../store/useStore';
 import * as Slider from '@radix-ui/react-slider';
-import { Calculator, DollarSign, Clock, TrendingUp, AlertCircle, ArrowRight } from 'lucide-react';
+import * as Collapsible from '@radix-ui/react-collapsible';
+import { Calculator, DollarSign, Clock, TrendingUp, AlertCircle, ArrowRight, ChevronDown, Info } from 'lucide-react';
 
 export default function RateCalculator({ onNavigate }) {
+  const [showCalculationDetails, setShowCalculationDetails] = useState(false);
   const {
     targetNetIncome,
     monthlyFixedCosts,
@@ -351,6 +353,195 @@ export default function RateCalculator({ onNavigate }) {
           </p>
         </div>
       </div>
+
+      {/* 계산 과정 상세 설명 */}
+      <Collapsible.Root open={showCalculationDetails} onOpenChange={setShowCalculationDetails}>
+        <div className="bg-white dark:bg-gray-800 rounded-lg border">
+          <Collapsible.Trigger className="w-full p-6 flex items-center justify-between hover:bg-muted/50 transition-colors">
+            <div className="flex items-center gap-2">
+              <Info className="w-5 h-5 text-blue-500" />
+              <h3 className="text-lg font-semibold">계산 과정 자세히 보기</h3>
+            </div>
+            <ChevronDown 
+              className={`w-5 h-5 transition-transform ${showCalculationDetails ? 'rotate-180' : ''}`}
+            />
+          </Collapsible.Trigger>
+          
+          <Collapsible.Content>
+            <div className="px-6 pb-6 space-y-6">
+              {/* Step 1 */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-sm">1</div>
+                  <h4 className="font-semibold text-lg">연간 필요 금액 계산</h4>
+                </div>
+                <div className="ml-10 space-y-2 text-sm">
+                  <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">목표 실수령액</span>
+                      <span className="font-mono font-semibold">{formatCurrency(targetNetIncome)}</span>
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">+ 연간 고정비 (월 {formatCurrency(monthlyFixedCosts)} × 12)</span>
+                      <span className="font-mono font-semibold">{formatCurrency(monthlyFixedCosts * 12)}</span>
+                    </div>
+                    <div className="border-t border-blue-200 dark:border-blue-800 mt-2 pt-2 flex justify-between items-center">
+                      <span className="font-semibold">= 총 필요 금액 (세전)</span>
+                      <span className="font-mono font-bold text-blue-600">{formatCurrency(targetNetIncome + monthlyFixedCosts * 12)}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    실제로 손에 쥐려는 금액과 사업 운영에 필요한 고정비를 합산합니다.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 2 */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center font-bold text-sm">2</div>
+                  <h4 className="font-semibold text-lg">사업소득세 3.3% 역산</h4>
+                </div>
+                <div className="ml-10 space-y-2 text-sm">
+                  <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded">
+                    <div className="mb-2 text-xs text-muted-foreground">
+                      공식: 필요 매출 = 총 필요 금액 ÷ (1 - 0.033)
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">총 필요 금액</span>
+                      <span className="font-mono">{formatCurrency(targetNetIncome + monthlyFixedCosts * 12)}</span>
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">÷ (1 - 0.033) = ÷ 0.967</span>
+                      <span className="font-mono"></span>
+                    </div>
+                    <div className="border-t border-green-200 dark:border-green-800 mt-2 pt-2 flex justify-between items-center">
+                      <span className="font-semibold">= 필요 매출 (세전)</span>
+                      <span className="font-mono font-bold text-green-600">{formatCurrency((targetNetIncome + monthlyFixedCosts * 12) / 0.967)}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    프리랜서는 보통 3.3% 사업소득세를 원천징수 당합니다. 
+                    실수령액을 달성하려면 그만큼 더 많은 매출이 필요합니다.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 3 */}
+              {includeVAT && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold text-sm">3</div>
+                    <h4 className="font-semibold text-lg">부가가치세 10% 추가</h4>
+                  </div>
+                  <div className="ml-10 space-y-2 text-sm">
+                    <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded">
+                      <div className="mb-2 text-xs text-muted-foreground">
+                        공식: VAT 포함 금액 = 필요 매출 × 1.1
+                      </div>
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-muted-foreground">필요 매출 (VAT 별도)</span>
+                        <span className="font-mono">{formatCurrency((targetNetIncome + monthlyFixedCosts * 12) / 0.967)}</span>
+                      </div>
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-muted-foreground">× 1.1 (10% VAT 포함)</span>
+                        <span className="font-mono"></span>
+                      </div>
+                      <div className="border-t border-purple-200 dark:border-purple-800 mt-2 pt-2 flex justify-between items-center">
+                        <span className="font-semibold">= 총 청구 금액 (VAT 포함)</span>
+                        <span className="font-mono font-bold text-purple-600">{formatCurrency(((targetNetIncome + monthlyFixedCosts * 12) / 0.967) * 1.1)}</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      부가세는 고객이 부담하는 세금입니다. VAT를 포함하면 청구 금액이 높아집니다.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4 */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-sm">{includeVAT ? '4' : '3'}</div>
+                  <h4 className="font-semibold text-lg">실제 청구 가능 시간 계산</h4>
+                </div>
+                <div className="ml-10 space-y-2 text-sm">
+                  <div className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">주당 근무 시간</span>
+                      <span className="font-mono font-semibold">{workingHoursPerWeek}시간</span>
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">× 연간 근무 주수</span>
+                      <span className="font-mono font-semibold">{workingWeeksPerYear}주</span>
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">= 총 가능 시간</span>
+                      <span className="font-mono">{workingHoursPerWeek * workingWeeksPerYear}시간</span>
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">× 가동률 {(utilizationRate * 100).toFixed(0)}%</span>
+                      <span className="font-mono"></span>
+                    </div>
+                    <div className="border-t border-orange-200 dark:border-orange-800 mt-2 pt-2 flex justify-between items-center">
+                      <span className="font-semibold">= 실제 청구 가능 시간</span>
+                      <span className="font-mono font-bold text-orange-600">{Math.round(workingHoursPerWeek * workingWeeksPerYear * utilizationRate)}시간</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    가동률은 영업, 휴식, 행정 업무 등으로 실제 청구 가능한 시간의 비율입니다. 
+                    일반적으로 70-80%가 적정합니다.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 5 - Final */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center font-bold text-sm">{includeVAT ? '5' : '4'}</div>
+                  <h4 className="font-semibold text-lg">최종 시급 계산</h4>
+                </div>
+                <div className="ml-10 space-y-2 text-sm">
+                  <div className="p-4 bg-gradient-to-br from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 rounded-lg border-2 border-red-200 dark:border-red-800">
+                    <div className="mb-2 text-xs font-semibold text-red-700 dark:text-red-300">
+                      최종 공식: 권장 시급 = 총 청구 금액 ÷ 청구 가능 시간
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">총 청구 금액</span>
+                      <span className="font-mono">{formatCurrency(includeVAT ? ((targetNetIncome + monthlyFixedCosts * 12) / 0.967) * 1.1 : (targetNetIncome + monthlyFixedCosts * 12) / 0.967)}</span>
+                    </div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-muted-foreground">÷ 청구 가능 시간</span>
+                      <span className="font-mono">{Math.round(workingHoursPerWeek * workingWeeksPerYear * utilizationRate)}시간</span>
+                    </div>
+                    <div className="border-t-2 border-red-300 dark:border-red-700 mt-3 pt-3 flex justify-between items-center">
+                      <span className="font-bold text-lg">= 권장 시급</span>
+                      <span className="font-mono font-bold text-2xl text-red-600 dark:text-red-400">{formatCurrency(recommendedHourlyRate)}</span>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-200 dark:border-blue-800">
+                    <p className="text-xs font-semibold mb-2">📊 추가 계산 결과</p>
+                    <div className="space-y-1">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">일급 (8시간)</span>
+                        <span className="font-mono font-semibold">{formatCurrency(recommendedDailyRate)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">월 단가 (주 4회, {workingHoursPerWeek}h)</span>
+                        <span className="font-mono font-semibold">{formatCurrency(recommendedMonthlyRate)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground italic">
+                    💡 이 계산은 목표 수익을 달성하기 위한 <strong>최소 단가</strong>입니다. 
+                    시장 상황, 경력, 전문성에 따라 더 높은 단가를 책정할 수 있습니다.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Collapsible.Content>
+        </div>
+      </Collapsible.Root>
 
       {/* 주의사항 */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-orange-200 dark:border-orange-800 p-6">
