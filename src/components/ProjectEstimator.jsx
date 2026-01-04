@@ -237,21 +237,23 @@ export default function ProjectEstimator({ onNavigate }) {
                           <input
                             type="text"
                             inputMode="decimal"
-                            value={item.difficultyMultiplier === 1 ? '' : item.difficultyMultiplier}
+                            value={item.difficultyMultiplier}
                             onChange={(e) => {
                               const val = e.target.value;
                               // 빈 문자열, 숫자, 소수점만 허용
                               if (val === '' || /^\d*\.?\d*$/.test(val)) {
-                                // 빈 문자열이면 임시로 1 저장 (표시는 비움)
-                                const num = val === '' ? 1 : parseFloat(val) || 0;
-                                updateEstimateItem(item.id, { difficultyMultiplier: num });
+                                // 문자열 그대로 저장 (소수점 입력 중에도 유지)
+                                updateEstimateItem(item.id, { difficultyMultiplier: val });
                               }
                             }}
                             onBlur={(e) => {
-                              // blur 시 값이 없거나 0이면 1.0으로 설정
-                              const val = parseFloat(e.target.value);
-                              if (!val || val <= 0) {
+                              // blur 시 최종 검증 및 숫자로 변환
+                              const val = e.target.value;
+                              const num = parseFloat(val);
+                              if (isNaN(num) || num <= 0) {
                                 updateEstimateItem(item.id, { difficultyMultiplier: 1.0 });
+                              } else {
+                                updateEstimateItem(item.id, { difficultyMultiplier: num });
                               }
                             }}
                             placeholder="배수 입력 (예: 1.3)"
@@ -283,21 +285,23 @@ export default function ProjectEstimator({ onNavigate }) {
                           <input
                             type="text"
                             inputMode="decimal"
-                            value={item.riskBuffer === 1 ? '' : item.riskBuffer}
+                            value={item.riskBuffer}
                             onChange={(e) => {
                               const val = e.target.value;
                               // 빈 문자열, 숫자, 소수점만 허용
                               if (val === '' || /^\d*\.?\d*$/.test(val)) {
-                                // 빈 문자열이면 임시로 1 저장 (표시는 비움)
-                                const num = val === '' ? 1 : parseFloat(val) || 0;
-                                updateEstimateItem(item.id, { riskBuffer: num });
+                                // 문자열 그대로 저장 (소수점 입력 중에도 유지)
+                                updateEstimateItem(item.id, { riskBuffer: val });
                               }
                             }}
                             onBlur={(e) => {
-                              // blur 시 값이 없거나 0이면 1.0으로 설정
-                              const val = parseFloat(e.target.value);
-                              if (!val || val <= 0) {
+                              // blur 시 최종 검증 및 숫자로 변환
+                              const val = e.target.value;
+                              const num = parseFloat(val);
+                              if (isNaN(num) || num <= 0) {
                                 updateEstimateItem(item.id, { riskBuffer: 1.0 });
+                              } else {
+                                updateEstimateItem(item.id, { riskBuffer: num });
                               }
                             }}
                             placeholder="배수 입력 (예: 1.15)"
