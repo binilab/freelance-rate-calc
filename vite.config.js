@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     react(),
     sitemap({
-      hostname: 'https://freelance-rate-calc.vercel.app',
+      hostname: 'https://danga.site',
       dynamicRoutes: ['/'],
       changefreq: 'monthly',
       priority: 1.0,
