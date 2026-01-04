@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useEstimateStore, projectTemplates } from '../store/useStore';
 import { useRateStore } from '../store/useStore';
-import { FileText, Plus, Trash2, ChevronDown, AlertTriangle } from 'lucide-react';
+import { FileText, Plus, Trash2, ChevronDown, AlertTriangle, ArrowRight, ArrowLeft } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 
-export default function ProjectEstimator() {
+export default function ProjectEstimator({ onNavigate }) {
   const {
     currentEstimate,
     estimateItems,
@@ -416,6 +416,24 @@ export default function ProjectEstimator() {
             </li>
           </ul>
         </div>
+      </div>
+
+      {/* 페이지 네비게이션 버튼 */}
+      <div className="flex justify-between items-center mt-8 gap-4">
+        <button
+          onClick={() => onNavigate('calculator')}
+          className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          단가 계산기로
+        </button>
+        <button
+          onClick={() => onNavigate('profitability')}
+          className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl font-semibold"
+        >
+          수익성 분석하기
+          <ArrowRight className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );

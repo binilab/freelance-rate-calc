@@ -1,8 +1,8 @@
 import { useRateStore, useEstimateStore } from '../store/useStore';
-import { AlertTriangle, TrendingDown, DollarSign, Clock } from 'lucide-react';
+import { AlertTriangle, TrendingDown, DollarSign, Clock, ArrowLeft } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 
-export default function ProfitabilityCheck() {
+export default function ProfitabilityCheck({ onNavigate }) {
   const { recommendedHourlyRate, calculateMaxHoursFromBudget } = useRateStore();
   const { getTotalHoursWithCommunication, calculateTotal } = useEstimateStore();
 
@@ -133,6 +133,17 @@ function BudgetReverseCalculator() {
             이를 초과하면 목표 수익을 달성할 수 없습니다.
           </div>
         </div>
+      </div>
+
+      {/* 페이지 네비게이션 버튼 */}
+      <div className="flex justify-start mt-8">
+        <button
+          onClick={() => onNavigate('estimator')}
+          className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          프로젝트 견적으로
+        </button>
       </div>
     </div>
   );

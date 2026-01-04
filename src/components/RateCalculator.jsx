@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useRateStore } from '../store/useStore';
 import * as Slider from '@radix-ui/react-slider';
-import { Calculator, DollarSign, Clock, TrendingUp, AlertCircle } from 'lucide-react';
+import { Calculator, DollarSign, Clock, TrendingUp, AlertCircle, ArrowRight } from 'lucide-react';
 
-export default function RateCalculator() {
+export default function RateCalculator({ onNavigate }) {
   const {
     targetNetIncome,
     monthlyFixedCosts,
@@ -376,6 +376,17 @@ export default function RateCalculator() {
             <span>본 서비스 사용으로 인한 비즈니스적 손익 및 법적 분쟁에 대해 개발자는 어떠한 책임도 지지 않습니다.</span>
           </li>
         </ul>
+      </div>
+
+      {/* 다음 단계 버튼 */}
+      <div className="mt-8 flex justify-center">
+        <button
+          onClick={() => onNavigate('estimator')}
+          className="flex items-center gap-2 px-8 py-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl font-semibold text-lg"
+        >
+          프로젝트 견적 작성하기
+          <ArrowRight className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );

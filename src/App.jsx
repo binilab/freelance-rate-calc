@@ -7,10 +7,16 @@ import ProfitabilityCheck from './components/ProfitabilityCheck';
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [activeTab, setActiveTab] = useState('calculator');
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
     document.documentElement.classList.toggle('dark');
+  };
+
+  const navigateToTab = (tabValue) => {
+    setActiveTab(tabValue);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -35,7 +41,7 @@ function App() {
 
         {/* 메인 컨텐츠 */}
         <main className="py-8">
-          <Tabs.Root defaultValue="calculator" className="w-full">
+          <Tabs.Root value={activeTab} onValueChange={setActiveTab} className="w-full">
             {/* 탭 네비게이션 */}
             <div className="border-b bg-white dark:bg-gray-800 sticky top-0 z-10">
               <Tabs.List className="max-w-7xl mx-auto px-4 flex gap-8">
@@ -63,15 +69,15 @@ function App() {
             {/* 탭 컨텐츠 */}
             <div className="max-w-7xl mx-auto">
               <Tabs.Content value="calculator" className="py-8">
-                <RateCalculator />
+                <RateCalculator onNavigate={navigateToTab} />
               </Tabs.Content>
 
               <Tabs.Content value="estimator" className="py-8">
-                <ProjectEstimator />
+                <ProjectEstimator onNavigate={navigateToTab} />
               </Tabs.Content>
 
               <Tabs.Content value="profitability" className="py-8">
-                <ProfitabilityCheck />
+                <ProfitabilityCheck onNavigate={navigateToTab} />
               </Tabs.Content>
             </div>
           </Tabs.Root>
