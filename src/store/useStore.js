@@ -100,6 +100,7 @@ export const useEstimateStore = create((set, get) => ({
     items: [],
     discountLabel: '',
     discountAmount: 0,
+    communicationRate: 0.15, // 커뮤니케이션 비용 비율 (기본 15%)
   },
   
   // 견적 항목들
@@ -147,11 +148,12 @@ export const useEstimateStore = create((set, get) => ({
     }, 0);
   },
   
-  // 커뮤니케이션 비용 추가 (15%)
+  // 커뮤니케이션 비용 추가
   getTotalHoursWithCommunication: () => {
     const state = get();
     const baseHours = state.getTotalHours();
-    return baseHours * 1.15; // 15% 추가
+    const communicationRate = state.currentEstimate.communicationRate || 0.15;
+    return baseHours * (1 + communicationRate);
   },
   
   // 총 금액 계산

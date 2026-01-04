@@ -65,7 +65,7 @@ export default function ProjectEstimator({ onNavigate }) {
               value={currentEstimate.title}
               onChange={(e) => setEstimateInfo({ title: e.target.value })}
               placeholder="예: 쇼핑몰 웹사이트 구축"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             />
           </div>
 
@@ -76,7 +76,7 @@ export default function ProjectEstimator({ onNavigate }) {
               value={currentEstimate.clientName}
               onChange={(e) => setEstimateInfo({ clientName: e.target.value })}
               placeholder="예: (주)ABC 컴퍼니"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             />
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function ProjectEstimator({ onNavigate }) {
             onChange={(e) => setEstimateInfo({ projectDescription: e.target.value })}
             placeholder="프로젝트에 대한 간단한 설명을 입력하세요"
             rows={3}
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
           />
         </div>
 
@@ -108,7 +108,7 @@ export default function ProjectEstimator({ onNavigate }) {
                   if (!isNaN(num)) setCustomHourlyRate(num);
                 }
               }}
-              className="w-48 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-48 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
               placeholder="0"
             />
             <span className="text-muted-foreground">원/시간</span>
@@ -121,6 +121,38 @@ export default function ProjectEstimator({ onNavigate }) {
               </button>
             )}
           </div>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium flex items-center gap-2">
+            커뮤니케이션 비용
+            <span className="text-xs text-muted-foreground">(회의, 검토, 수정 요청 등)</span>
+          </label>
+          <div className="flex gap-4 items-center">
+            <input
+              type="text"
+              inputMode="decimal"
+              value={(currentEstimate.communicationRate * 100).toFixed(0)}
+              onChange={(e) => {
+                const value = e.target.value.replace(/[^0-9.]/g, '');
+                if (value === '') {
+                  setEstimateInfo({ communicationRate: 0 });
+                } else {
+                  const num = parseFloat(value);
+                  if (!isNaN(num)) setEstimateInfo({ communicationRate: num / 100 });
+                }
+              }}
+              className="w-24 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              placeholder="15"
+            />
+            <span className="text-muted-foreground">%</span>
+            <span className="text-xs text-muted-foreground">
+              (작업 시간에 자동 추가됨)
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            💡 프로젝트 진행 중 발생하는 커뮤니케이션 오버헤드를 반영합니다. 일반적으로 10-20% 권장
+          </p>
         </div>
       </div>
 
@@ -201,7 +233,7 @@ export default function ProjectEstimator({ onNavigate }) {
                         value={item.itemName}
                         onChange={(e) => updateEstimateItem(item.id, { itemName: e.target.value })}
                         placeholder="작업 항목명"
-                        className="w-full px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                       />
                     </td>
                     <td className="px-4 py-3">
@@ -209,7 +241,7 @@ export default function ProjectEstimator({ onNavigate }) {
                         type="number"
                         value={item.baseHours}
                         onChange={(e) => updateEstimateItem(item.id, { baseHours: Number(e.target.value) })}
-                        className="w-20 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-20 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         step="0.5"
                         min="0"
                       />
@@ -225,7 +257,7 @@ export default function ProjectEstimator({ onNavigate }) {
                               updateEstimateItem(item.id, { customDifficulty: false, difficultyMultiplier: Number(e.target.value) });
                             }
                           }}
-                          className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="w-32 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         >
                           <option value="0.8">쉬움 (0.8x)</option>
                           <option value="1">보통 (1.0x)</option>
@@ -257,7 +289,7 @@ export default function ProjectEstimator({ onNavigate }) {
                               }
                             }}
                             placeholder="배수 입력 (예: 1.3)"
-                            className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                            className="w-32 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                           />
                         )}
                       </div>
@@ -273,7 +305,7 @@ export default function ProjectEstimator({ onNavigate }) {
                               updateEstimateItem(item.id, { customRisk: false, riskBuffer: Number(e.target.value) });
                             }
                           }}
-                          className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="w-32 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         >
                           <option value="1">없음 (1.0x)</option>
                           <option value="1.1">낮음 (1.1x)</option>
@@ -305,7 +337,7 @@ export default function ProjectEstimator({ onNavigate }) {
                               }
                             }}
                             placeholder="배수 입력 (예: 1.15)"
-                            className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                            className="w-32 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                           />
                         )}
                       </div>
@@ -354,7 +386,7 @@ export default function ProjectEstimator({ onNavigate }) {
             <span className="font-semibold">{baseHours.toFixed(1)}시간</span>
           </div>
           <div className="flex justify-between items-center">
-            <span>커뮤니케이션 비용 (+15%)</span>
+            <span>커뮤니케이션 비용 (+{(currentEstimate.communicationRate * 100).toFixed(0)}%)</span>
             <span className="font-semibold">{(totalHours - baseHours).toFixed(1)}시간</span>
           </div>
           <div className="flex justify-between items-center text-lg">
@@ -444,17 +476,17 @@ export default function ProjectEstimator({ onNavigate }) {
       <div className="flex justify-between items-center mt-8 gap-4">
         <button
           onClick={() => onNavigate('calculator')}
-          className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold"
+          className="group flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-300 font-semibold hover:scale-105 active:scale-95 shadow-md hover:shadow-lg"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
           단가 계산기로
         </button>
         <button
           onClick={() => onNavigate('profitability')}
-          className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl font-semibold"
+          className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-2xl hover:from-green-700 hover:to-emerald-700 transition-all duration-300 shadow-xl hover:shadow-2xl font-bold text-lg hover:scale-105 active:scale-95"
         >
           수익성 분석하기
-          <ArrowRight className="w-5 h-5" />
+          <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
         </button>
       </div>
     </div>

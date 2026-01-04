@@ -50,14 +50,18 @@ export default function RateCalculator({ onNavigate }) {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto p-6 space-y-8">
+    <div className="w-full max-w-6xl mx-auto space-y-8">
       {/* 헤더 */}
-      <div className="text-center space-y-2">
-        <div className="flex items-center justify-center gap-2">
-          <Calculator className="w-8 h-8 text-primary" />
-          <h1 className="text-4xl font-bold">프리랜서 단가 계산기</h1>
+      <div className="text-center space-y-3">
+        <div className="flex items-center justify-center gap-3">
+          <div className="p-3 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg">
+            <Calculator className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            프리랜서 단가 계산기
+          </h1>
         </div>
-        <p className="text-muted-foreground text-lg">
+        <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
           목표 실수령액을 입력하면 권장 시급이 자동으로 계산됩니다
         </p>
       </div>
@@ -65,15 +69,17 @@ export default function RateCalculator({ onNavigate }) {
       {/* 입력 섹션 */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* 왼쪽: 수입 및 지출 */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg border p-6 space-y-6">
-          <h2 className="text-xl font-semibold flex items-center gap-2">
-            <DollarSign className="w-5 h-5" />
+        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-6 space-y-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <h2 className="text-xl font-bold flex items-center gap-2 text-gray-900 dark:text-white">
+            <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+              <DollarSign className="w-5 h-5 text-green-600 dark:text-green-400" />
+            </div>
             수입 & 지출
           </h2>
 
           {/* 목표 실수령액 */}
           <div className="space-y-2">
-            <label className="text-sm font-medium">목표 연 실수령액 (만원 단위)</label>
+            <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">목표 연 실수령액 (만원 단위)</label>
             <div className="relative">
               <input
                 type="text"
@@ -88,19 +94,19 @@ export default function RateCalculator({ onNavigate }) {
                     if (!isNaN(num)) setTargetNetIncome(num * 10000);
                   }
                 }}
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 placeholder="0"
               />
-              <span className="absolute right-3 top-2 text-muted-foreground">만원</span>
+              <span className="absolute right-4 top-3 text-gray-500 dark:text-gray-400 font-medium">만원</span>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
               예: 5000만원 = 5000, 백만원 = 100, 만천원 = 1.1
             </p>
           </div>
 
           {/* 월 고정비 */}
           <div className="space-y-2">
-            <label className="text-sm font-medium">월 고정비 (만원 단위)</label>
+            <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">월 고정비 (만원 단위)</label>
             <div className="relative">
               <input
                 type="text"
@@ -115,30 +121,30 @@ export default function RateCalculator({ onNavigate }) {
                     if (!isNaN(num)) setMonthlyFixedCosts(num * 10000);
                   }
                 }}
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 placeholder="0"
               />
-              <span className="absolute right-3 top-2 text-muted-foreground">만원</span>
+              <span className="absolute right-4 top-3 text-gray-500 dark:text-gray-400 font-medium">만원</span>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
               사무실 임대료, 통신비, 보험료 등 (예: 100만원 = 100)
             </p>
           </div>
 
           {/* VAT 토글 */}
-          <div className="flex items-center justify-between p-4 bg-muted rounded-md">
+          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl border border-blue-100 dark:border-blue-800/50">
             <div>
-              <div className="font-medium">부가세(VAT) 포함</div>
-              <div className="text-xs text-muted-foreground">10% VAT를 단가에 포함</div>
+              <div className="font-bold text-gray-900 dark:text-white">부가세(VAT) 포함</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">10% VAT를 단가에 포함</div>
             </div>
             <button
               onClick={() => setIncludeVAT(!includeVAT)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                includeVAT ? 'bg-primary' : 'bg-gray-300'
+              className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all duration-300 shadow-inner ${
+                includeVAT ? 'bg-gradient-to-r from-blue-500 to-purple-600' : 'bg-gray-300 dark:bg-gray-600'
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-300 ${
                   includeVAT ? 'translate-x-6' : 'translate-x-1'
                 }`}
               />
@@ -147,16 +153,18 @@ export default function RateCalculator({ onNavigate }) {
         </div>
 
         {/* 오른쪽: 근무 시간 */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg border p-6 space-y-6">
-          <h2 className="text-xl font-semibold flex items-center gap-2">
-            <Clock className="w-5 h-5" />
+        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-6 space-y-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <h2 className="text-xl font-bold flex items-center gap-2 text-gray-900 dark:text-white">
+            <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+              <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            </div>
             근무 시간
           </h2>
 
           {/* 주당 근무 시간 */}
-          <div className="space-y-2">
+          <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-medium">주당 근무 시간</label>
+              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">주당 근무 시간</label>
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -171,7 +179,7 @@ export default function RateCalculator({ onNavigate }) {
                       if (!isNaN(num)) setWorkingHoursPerWeek(num);
                     }
                   }}
-                  className="w-16 px-2 py-1 text-sm text-center border rounded focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-16 px-2 py-1 text-sm text-center border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 />
                 <span className="text-sm font-bold">시간</span>
               </div>
@@ -210,7 +218,7 @@ export default function RateCalculator({ onNavigate }) {
                       if (!isNaN(num)) setWorkingWeeksPerYear(num);
                     }
                   }}
-                  className="w-16 px-2 py-1 text-sm text-center border rounded focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-16 px-2 py-1 text-sm text-center border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 />
                 <span className="text-sm font-bold">주</span>
               </div>
@@ -248,7 +256,7 @@ export default function RateCalculator({ onNavigate }) {
                       if (!isNaN(num) && num <= 100) setUtilizationRate(num / 100);
                     }
                   }}
-                  className="w-16 px-2 py-1 text-sm text-center border rounded focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-16 px-2 py-1 text-sm text-center border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 />
                 <span className="text-sm font-bold">%</span>
               </div>
@@ -292,7 +300,7 @@ export default function RateCalculator({ onNavigate }) {
                       if (!isNaN(num)) setVacationDays(num);
                     }
                   }}
-                  className="w-16 px-2 py-1 text-sm text-center border rounded focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-16 px-2 py-1 text-sm text-center border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 />
                 <span className="text-sm font-bold">일</span>
               </div>
@@ -315,42 +323,52 @@ export default function RateCalculator({ onNavigate }) {
       </div>
 
       {/* 결과 카드 */}
-      <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg p-8 text-white">
-        <div className="flex items-center gap-2 mb-6">
-          <TrendingUp className="w-6 h-6" />
-          <h2 className="text-2xl font-bold">권장 단가</h2>
+      <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 rounded-2xl p-8 text-white shadow-2xl overflow-hidden">
+        {/* 배경 패턴 */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* 시급 */}
-          <div className="bg-white/10 backdrop-blur rounded-lg p-6">
-            <div className="text-sm opacity-90 mb-2">시급</div>
-            <div className="text-3xl font-bold">{formatCurrency(recommendedHourlyRate)}</div>
-            <div className="text-xs opacity-75 mt-2">시간당 요금</div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="p-2 bg-white/20 backdrop-blur rounded-xl">
+              <TrendingUp className="w-6 h-6" />
+            </div>
+            <h2 className="text-3xl font-bold">권장 단가</h2>
           </div>
 
-          {/* 일급 */}
-          <div className="bg-white/10 backdrop-blur rounded-lg p-6">
-            <div className="text-sm opacity-90 mb-2">일급 (8시간 기준)</div>
-            <div className="text-3xl font-bold">{formatCurrency(recommendedDailyRate)}</div>
-            <div className="text-xs opacity-75 mt-2">하루 8시간 근무</div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* 시급 */}
+            <div className="bg-white/20 backdrop-blur-md rounded-xl p-6 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:scale-105">
+              <div className="text-sm opacity-90 mb-2 font-medium">시급</div>
+              <div className="text-4xl font-extrabold mb-1">{formatCurrency(recommendedHourlyRate)}</div>
+              <div className="text-xs opacity-75">시간당 요금</div>
+            </div>
+
+            {/* 일급 */}
+            <div className="bg-white/20 backdrop-blur-md rounded-xl p-6 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:scale-105">
+              <div className="text-sm opacity-90 mb-2 font-medium">일급 (8시간)</div>
+              <div className="text-4xl font-extrabold mb-1">{formatCurrency(recommendedDailyRate)}</div>
+              <div className="text-xs opacity-75">하루 8시간 근무</div>
+            </div>
+
+            {/* 월급 */}
+            <div className="bg-white/20 backdrop-blur-md rounded-xl p-6 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:scale-105">
+              <div className="text-sm opacity-90 mb-2 font-medium">월 단가</div>
+              <div className="text-4xl font-extrabold mb-1">{formatCurrency(recommendedMonthlyRate)}</div>
+              <div className="text-xs opacity-75">월 {workingHoursPerWeek * 4}시간 기준</div>
+            </div>
           </div>
 
-          {/* 월급 */}
-          <div className="bg-white/10 backdrop-blur rounded-lg p-6">
-            <div className="text-sm opacity-90 mb-2">월 단가 (주 4회 기준)</div>
-            <div className="text-3xl font-bold">{formatCurrency(recommendedMonthlyRate)}</div>
-            <div className="text-xs opacity-75 mt-2">월 {workingHoursPerWeek * 4}시간 기준</div>
+          {/* 설명 */}
+          <div className="mt-6 p-5 bg-white/10 backdrop-blur-md rounded-xl border border-white/20">
+            <p className="text-sm leading-relaxed">
+              💡 <strong>이 단가는</strong> 목표 실수령액 {formatCurrency(targetNetIncome)}을 달성하기 위해 필요한 최소 단가입니다. 
+              사업소득세 3.3%와 {includeVAT ? 'VAT 10%가 포함' : 'VAT는 별도'}되어 있으며, 
+              가동률 {(utilizationRate * 100).toFixed(0)}%를 반영했습니다.
+            </p>
           </div>
-        </div>
-
-        {/* 설명 */}
-        <div className="mt-6 p-4 bg-white/10 backdrop-blur rounded-md">
-          <p className="text-sm">
-            💡 <strong>이 단가는</strong> 목표 실수령액 {formatCurrency(targetNetIncome)}을 달성하기 위해 필요한 최소 단가입니다. 
-            사업소득세 3.3%와 {includeVAT ? 'VAT 10%가 포함' : 'VAT는 별도'}되어 있으며, 
-            가동률 {(utilizationRate * 100).toFixed(0)}%를 반영했습니다.
-          </p>
         </div>
       </div>
 
@@ -573,10 +591,10 @@ export default function RateCalculator({ onNavigate }) {
       <div className="mt-8 flex justify-center">
         <button
           onClick={() => onNavigate('estimator')}
-          className="flex items-center gap-2 px-8 py-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl font-semibold text-lg"
+          className="group flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl hover:from-purple-700 hover:to-pink-700 transition-all duration-300 shadow-xl hover:shadow-2xl font-bold text-lg hover:scale-105 active:scale-95"
         >
           프로젝트 견적 작성하기
-          <ArrowRight className="w-5 h-5" />
+          <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
         </button>
       </div>
     </div>
