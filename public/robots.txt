@@ -1,0 +1,21 @@
+# 프리랜서 단가/견적 계산기 - Robots.txt
+# 모든 검색엔진 크롤러 허용
+
+User-agent: *
+Allow: /
+
+# Sitemap 위치
+Sitemap: https://freelance-rate-calc.vercel.app/sitemap.xml
+
+# 크롤링 속도 제한 (선택사항)
+# Crawl-delay: 1
+
+# 특정 검색엔진별 설정 (필요시)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /

@@ -1,16 +1,110 @@
-# React + Vite
+# 프리랜서 수익 최적화 계산기 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+프리랜서를 위한 **수익 최적화 단가 계산기 및 견적 생성기**입니다. React, Tailwind CSS, Zustand를 사용하여 구축되었으며, 프리랜서가 목표 수익을 달성하기 위한 적정 단가를 계산하고 프로젝트 견적을 생성할 수 있습니다.
 
-Currently, two official plugins are available:
+## ✨ 주요 기능
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 1. 단가 계산기 (Rate Calculator)
+- **역산 알고리즘**: 목표 실수령액 → 권장 시급 자동 계산
+- **세금 처리**: 사업소득세(3.3%) 원천징수 자동 계산
+- **VAT 토글**: VAT 포함/별도 선택 가능
+- **가동률 반영**: 실제 청구 가능 시간(50-90%) 반영
+- **실시간 계산**: 값 변경 시 즉시 결과 업데이트
 
-## React Compiler
+### 2. 공수 기반 견적기 (Project Estimator)
+- **템플릿 시스템**: 웹개발, 디자인, 영상, 마케팅 등 카테고리별 템플릿 제공
+- **난이도 가중치**: 작업별 난이도(0.8x ~ 1.5x) 설정
+- **리스크 버퍼**: 예상치 못한 작업 대비(1.0x ~ 1.3x)
+- **커뮤니케이션 비용**: 전체 공수의 15% 자동 가산
+- **할인 기능**: 첫 거래 할인, 장기 계약 할인 등 커스텀 할인 적용
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 3. 수익성 분석 (Profitability Check)
+- **수익성 체크**: 견적 금액 vs 권장 단가 비교
+- **예산 역산**: 클라이언트 예산 → 투입 가능 시간 계산
+- **위험 알림**: 손해 프로젝트 경고
 
-## Expanding the ESLint configuration
+### 4. 추가 기능
+- **다크모드**: 눈의 피로를 줄이는 다크모드 지원
+- **반응형 UI**: 모바일, 태블릿, 데스크톱 완벽 대응
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠 기술 스택
+
+- **Frontend**: React 19, Vite
+- **Styling**: Tailwind CSS 3.4
+- **State Management**: Zustand
+- **UI Components**: Radix UI
+- **Icons**: Lucide React
+- **Backend**: Supabase (선택사항)
+
+## 📦 설치 및 실행
+
+### 1. 의존성 설치
+```bash
+npm install
+```
+
+### 2. 개발 서버 실행
+```bash
+npm run dev
+```
+
+### 3. 프로덕션 빌드
+```bash
+npm run build
+npm run preview
+```
+
+## 🗄️ Supabase 설정 (선택사항)
+
+### 1. 환경 변수 설정
+`.env` 파일 생성:
+```env
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### 2. 데이터베이스 스키마 생성
+`supabase-schema.sql` 파일의 SQL을 Supabase SQL Editor에서 실행
+
+## 📐 계산 로직
+
+### 권장 시급 계산 공식
+```
+필요 매출 = (목표 실수령액 + (월 고정비 × 12)) ÷ (1 - 세율 0.033)
+VAT 포함 매출 = 필요 매출 × 1.1 (VAT 포함 시)
+청구 가능 시간 = 주당 근무시간 × 연간 근무주수 × 가동률
+권장 시급 = VAT 포함 매출 ÷ 청구 가능 시간
+```
+
+### 견적 계산 공식
+```
+최종 공수 = 기본 시간 × 난이도 가중치 × 리스크 버퍼
+총 공수 = 최종 공수 합계 × 1.15 (커뮤니케이션 비용)
+총 금액 = 총 공수 × 시급 - 할인
+```
+
+## 📱 사용 방법
+
+### 단가 계산하기
+1. **단가 계산기** 탭 선택
+2. 목표 연 실수령액 입력 (예: 50,000,000원)
+3. 월 고정비 입력 (예: 1,000,000원)
+4. 슬라이더로 근무 시간 조정
+5. 가동률 설정 (일반적으로 70%)
+6. 하단에서 권장 시급/일급/월급 확인
+
+### 프로젝트 견적 만들기
+1. **프로젝트 견적** 탭 선택
+2. 프로젝트 제목, 클라이언트명 입력
+3. "템플릿에서 불러오기"로 빠른 시작
+4. 각 항목의 난이도와 리스크 조정
+5. 할인 적용 (선택사항)
+6. 최종 금액 확인
+
+## 📄 라이선스
+
+MIT License
+
+---
+
+**Made with ❤️ for Freelancers**
