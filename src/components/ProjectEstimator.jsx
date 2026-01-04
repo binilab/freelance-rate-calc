@@ -217,7 +217,7 @@ export default function ProjectEstimator({ onNavigate }) {
                     <td className="px-4 py-3">
                       <div className="flex flex-col gap-1">
                         <select
-                          value={item.customDifficulty ? 'custom' : item.difficultyMultiplier}
+                          value={item.customDifficulty ? 'custom' : String(item.difficultyMultiplier)}
                           onChange={(e) => {
                             if (e.target.value === 'custom') {
                               updateEstimateItem(item.id, { customDifficulty: true, difficultyMultiplier: 1.0 });
@@ -227,11 +227,11 @@ export default function ProjectEstimator({ onNavigate }) {
                           }}
                           className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
                         >
-                          <option value="custom">사용자 입력</option>
                           <option value="0.8">쉬움 (0.8x)</option>
-                          <option value="1.0">보통 (1.0x)</option>
+                          <option value="1">보통 (1.0x)</option>
                           <option value="1.2">어려움 (1.2x)</option>
                           <option value="1.5">매우 어려움 (1.5x)</option>
+                          <option value="custom">사용자 입력</option>
                         </select>
                         {item.customDifficulty && (
                           <input
@@ -245,7 +245,7 @@ export default function ProjectEstimator({ onNavigate }) {
                                 updateEstimateItem(item.id, { difficultyMultiplier: num });
                               }
                             }}
-                            placeholder="배수 입력"
+                            placeholder="배수 입력 (예: 1.3)"
                             className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
                           />
                         )}
@@ -254,7 +254,7 @@ export default function ProjectEstimator({ onNavigate }) {
                     <td className="px-4 py-3">
                       <div className="flex flex-col gap-1">
                         <select
-                          value={item.customRisk ? 'custom' : item.riskBuffer}
+                          value={item.customRisk ? 'custom' : String(item.riskBuffer)}
                           onChange={(e) => {
                             if (e.target.value === 'custom') {
                               updateEstimateItem(item.id, { customRisk: true, riskBuffer: 1.0 });
@@ -264,11 +264,11 @@ export default function ProjectEstimator({ onNavigate }) {
                           }}
                           className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
                         >
-                          <option value="custom">사용자 입력</option>
-                          <option value="1.0">없음 (1.0x)</option>
+                          <option value="1">없음 (1.0x)</option>
                           <option value="1.1">낮음 (1.1x)</option>
                           <option value="1.2">중간 (1.2x)</option>
                           <option value="1.3">높음 (1.3x)</option>
+                          <option value="custom">사용자 입력</option>
                         </select>
                         {item.customRisk && (
                           <input
@@ -282,7 +282,7 @@ export default function ProjectEstimator({ onNavigate }) {
                                 updateEstimateItem(item.id, { riskBuffer: num });
                               }
                             }}
-                            placeholder="배수 입력"
+                            placeholder="배수 입력 (예: 1.15)"
                             className="w-32 px-2 py-1 border rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary"
                           />
                         )}
