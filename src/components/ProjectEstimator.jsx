@@ -237,12 +237,21 @@ export default function ProjectEstimator({ onNavigate }) {
                           <input
                             type="text"
                             inputMode="decimal"
-                            value={item.difficultyMultiplier}
+                            value={item.difficultyMultiplier === 1 ? '' : item.difficultyMultiplier}
                             onChange={(e) => {
                               const val = e.target.value;
+                              // 빈 문자열, 숫자, 소수점만 허용
                               if (val === '' || /^\d*\.?\d*$/.test(val)) {
-                                const num = val === '' ? 1.0 : parseFloat(val) || 1.0;
+                                // 빈 문자열이면 임시로 1 저장 (표시는 비움)
+                                const num = val === '' ? 1 : parseFloat(val) || 0;
                                 updateEstimateItem(item.id, { difficultyMultiplier: num });
+                              }
+                            }}
+                            onBlur={(e) => {
+                              // blur 시 값이 없거나 0이면 1.0으로 설정
+                              const val = parseFloat(e.target.value);
+                              if (!val || val <= 0) {
+                                updateEstimateItem(item.id, { difficultyMultiplier: 1.0 });
                               }
                             }}
                             placeholder="배수 입력 (예: 1.3)"
@@ -274,12 +283,21 @@ export default function ProjectEstimator({ onNavigate }) {
                           <input
                             type="text"
                             inputMode="decimal"
-                            value={item.riskBuffer}
+                            value={item.riskBuffer === 1 ? '' : item.riskBuffer}
                             onChange={(e) => {
                               const val = e.target.value;
+                              // 빈 문자열, 숫자, 소수점만 허용
                               if (val === '' || /^\d*\.?\d*$/.test(val)) {
-                                const num = val === '' ? 1.0 : parseFloat(val) || 1.0;
+                                // 빈 문자열이면 임시로 1 저장 (표시는 비움)
+                                const num = val === '' ? 1 : parseFloat(val) || 0;
                                 updateEstimateItem(item.id, { riskBuffer: num });
+                              }
+                            }}
+                            onBlur={(e) => {
+                              // blur 시 값이 없거나 0이면 1.0으로 설정
+                              const val = parseFloat(e.target.value);
+                              if (!val || val <= 0) {
+                                updateEstimateItem(item.id, { riskBuffer: 1.0 });
                               }
                             }}
                             placeholder="배수 입력 (예: 1.15)"
